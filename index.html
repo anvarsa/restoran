@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="OSHXONA: buyurtma, oshxona, kassa va moliyaviy nazorat uchun interaktiv demo.">
+  <meta name="theme-color" content="#151d18">
+  <title>OSHXONA · Boshqaruv tizimi</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+ <a class="skip" href="#content">Asosiy bo‘limga o‘tish</a>
+ <div class="app">
+  <aside class="rail" id="rail" aria-label="Ish maydoni">
+   <a href="#panel" class="brand"><span class="brand-mark" data-icon="chef"></span><span>OSHXONA<small>Boshqaruv tizimi</small></span></a>
+   <div class="location"><span class="loc-mark" data-icon="building"></span><span>Namuna oshxona<small>Asosiy filial</small></span><i></i></div>
+   <nav id="nav" aria-label="Asosiy navigatsiya"></nav>
+   <div class="rail-foot"><span class="demo-dot"></span><span>Demo rejimi<small>Ma’lumot shu brauzerda</small></span></div>
+  </aside>
+  <button id="shade" class="shade" hidden aria-label="Menyuni yopish"></button>
+  <div class="workspace">
+   <header class="top">
+    <div class="top-l"><button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="rail" aria-label="Menyu" data-icon="menu"></button><span class="crumb">Asosiy filial <b>/</b></span><strong id="crumb"></strong></div>
+    <div class="top-r"><span id="today" class="date-label"></span><label class="sr" for="role">Kabinetga o‘tish</label><select id="role" aria-label="Kabinetga o‘tish"><option value="">Kabinetlar</option><option value="panel">Rahbar</option><option value="waiter">Ofitsant</option><option value="kitchen">Oshpaz</option><option value="cash">Kassir</option><option value="report">Buxgalter</option><option value="stock">Omborchi</option><option value="customer">Mijoz</option></select><span class="avatar" aria-hidden="true">OS</span></div>
+   </header>
+   <main id="content" tabindex="-1"></main>
+   <footer class="footer"><span>OSHXONA · demo maket</span><span>Haqiqiy to‘lov va fiskal chek ulanmagan.</span></footer>
+  </div>
+ </div>
+ <dialog id="receipt"><div id="receipt-body"></div></dialog>
+ <div id="notice" role="status" aria-live="polite"></div>
+ <noscript>Demoni ishlatish uchun JavaScript’ni yoqing.</noscript>
+</body>
+</html>
