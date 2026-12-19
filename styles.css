@@ -18,3 +18,42 @@ dialog{border:1px solid var(--line);border-radius:16px;width:min(420px,calc(100%
 @media(prefers-reduced-motion:reduce){.rail{transition:none}}
 @media print{body.printing .app,body.printing #notice,body.printing dialog .actions{display:none!important}body.printing dialog{position:static!important;inset:auto!important;margin:0 auto!important;border:0!important;width:80mm;max-width:100%;overflow:visible;box-shadow:none;color:#000;padding:5mm}body.printing dialog::backdrop{display:none}}
 [hidden]{display:none!important}
+
+/* Touch-first customer kiosk. Admin screens keep the standard shell. */
+.kiosk-mode .app{display:block}.kiosk-mode .rail,.kiosk-mode .top,.kiosk-mode .footer{display:none!important}
+.kiosk-mode #content{max-width:1680px;padding:0 clamp(18px,4vw,62px) 132px;outline:none}
+.kiosk-header{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:22px 0 17px;border-bottom:1px solid #d8e2d5}
+.kiosk-logo{display:flex;align-items:center;gap:11px;letter-spacing:.12em;font-weight:900;font-size:22px;line-height:1.07}
+.kiosk-logo svg{display:block;width:48px;height:48px;padding:11px;border-radius:13px;background:var(--lime);color:#203b2b}
+.kiosk-logo small{display:block;letter-spacing:0;font-size:12px;color:var(--muted);margin-top:5px}
+.kiosk-setup{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.kiosk-table{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:750}
+.kiosk-table select,.kiosk-pin{min-height:50px;min-width:112px;padding:10px 12px;border-radius:11px;border:1px solid #b7c9ba;background:white;font-size:17px;font-weight:800}
+.kiosk-pin{display:grid;place-items:center}
+.kiosk-quiet{background:#edf4eb;border-color:#cad9cc;color:#214b35}
+.kiosk-quiet:hover{background:#e2eddf!important}
+.kiosk-mode .btn{min-height:50px;border-radius:12px;padding-inline:14px;font-size:15px}
+.kiosk-intro{display:flex;justify-content:space-between;align-items:end;gap:14px;padding:23px 0 16px}
+.kiosk-intro h1{font-size:clamp(30px,4.2vw,67px);letter-spacing:-.06em;line-height:1.06;font-weight:820}
+.kiosk-intro p{font-size:clamp(14px,1.45vw,21px);color:var(--muted);margin-top:6px}
+.kiosk-open{display:grid;gap:4px;min-width:215px;border:1px solid #cbdacf;border-radius:14px;background:#eef5ec;padding:11px 13px}.kiosk-open span{color:var(--muted)}
+.kiosk-menu .pills{margin-bottom:14px;gap:8px}.kiosk-menu .tab{min-height:48px;border-radius:11px;padding-inline:17px;font-size:16px}.kiosk-menu .tab[aria-pressed=true]{background:#203c2d;color:#fff;border-color:#203c2d}
+.photo-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,22px)}
+.photo-tile{display:block;position:relative;border-radius:18px;overflow:hidden;text-align:left;padding:0;background:#fff;border:1px solid #d4e0d5;color:var(--ink);box-shadow:0 7px 24px #1a371b13;transition:box-shadow .14s,border-color .14s;touch-action:manipulation}
+.photo-tile:hover:not(:disabled){border-color:var(--accent);box-shadow:0 10px 30px #1a371b24}
+.food-photo{display:block;position:relative;aspect-ratio:1.72;background:#dbe8d9}.food-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:var(--food-pos,center)}.photo-tile:has([src$="/cola.webp"]) img{object-fit:contain;background:#29201c}
+.photo-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 13px;min-height:77px}
+.photo-caption strong,.photo-caption small{display:block}.photo-caption strong{font-weight:800;font-size:clamp(15px,1.85vw,26px);line-height:1.15;letter-spacing:-.035em}.photo-caption small{font-size:clamp(13px,1.25vw,19px);font-weight:820;color:var(--accent);margin-top:5px}
+.photo-plus{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--lime);color:#22432d;font-size:29px;font-weight:700;flex:none}
+.photo-count{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:15px;background:#173b2a;color:white;font-weight:800}
+.kiosk-credits{font-size:12px;color:var(--muted);margin-top:14px}.kiosk-credits a{text-decoration:underline}
+.kiosk-bill{position:fixed;z-index:6;bottom:0;left:0;right:0;padding:12px clamp(16px,4vw,60px) max(12px,env(safe-area-inset-bottom,0px));color:white;background:#172b21;box-shadow:0 -10px 35px #0d251c31}
+.kiosk-bill-inner{max-width:1550px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:auto}
+.bill-totals{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:clamp(10px,3vw,42px)}.bill-line{display:grid;font-variant-numeric:tabular-nums}.bill-line span{color:#d4e5d7;font-weight:700;font-size:13px}.bill-line b{font-size:clamp(14px,1.65vw,23px);white-space:nowrap}.bill-final b{color:var(--lime)}
+.bill-actions{display:flex;gap:8px;align-items:stretch}.bill-actions .btn.primary{background:var(--lime);border-color:var(--lime);color:#132d20;font-weight:880}.bill-actions .btn.primary:hover:not(:disabled){background:#ebf8c8}
+.kiosk-drawer{position:fixed;z-index:5;bottom:86px;right:max(14px,4vw);width:min(495px,calc(100vw - 28px));max-height:calc(100dvh - 115px);overflow:auto;background:white;border:1px solid #bdd1c1;border-radius:18px;box-shadow:0 15px 65px #142b2066;padding:15px}
+.kiosk-drawer-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.kiosk-drawer-head p{color:var(--muted)}.kiosk-drawer :is(.definition,.mini-row){font-size:15px}.kiosk-drawer .qty button{min-width:48px;min-height:48px;font-size:23px}.kiosk-drawer input{min-height:48px;font-size:16px}.kiosk-drawer h3{font-size:17px;margin-top:12px}
+.kiosk-track{max-width:600px;margin:13px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:white}.kiosk-mode #notice{bottom:90px}
+@media(max-width:900px){.photo-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.kiosk-bill-inner{gap:10px}.bill-actions .btn{padding-inline:9px}}
+@media(max-width:640px){.kiosk-mode #content{padding-inline:12px;padding-bottom:162px}.kiosk-header{padding:11px 0;gap:8px}.kiosk-logo{font-size:15px;gap:5px}.kiosk-logo svg{width:33px;height:33px;padding:6px}.kiosk-logo small{font-size:10px}.kiosk-setup{gap:5px}.kiosk-table span{display:none}.kiosk-table select,.kiosk-pin{min-width:0;padding:6px;min-height:44px;font-size:14px}.kiosk-mode .btn{min-height:44px;font-size:13px}.kiosk-intro{display:block;padding-top:16px}.kiosk-open{margin-top:8px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:7px;font-size:12px}.kiosk-menu .tab{font-size:14px;min-height:44px;padding-inline:10px}.photo-menu{gap:8px}.photo-tile{border-radius:11px}.photo-caption{padding:6px;min-height:70px;gap:3px}.photo-plus{width:34px;height:38px;font-size:23px}.kiosk-bill{padding-inline:12px}.kiosk-bill-inner{display:grid;justify-content:stretch;gap:8px}.bill-totals{justify-content:space-between;gap:5px}.bill-line span{font-size:11px}.bill-line b{font-size:clamp(11px,3.4vw,15px)}.bill-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.kiosk-drawer{bottom:121px;max-height:calc(100dvh - 145px)}.kiosk-mode #notice{bottom:130px}}
+@media(prefers-reduced-motion:reduce){.photo-tile{transition:none}}
